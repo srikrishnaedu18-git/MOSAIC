@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC_001",
+  "recommended_plan_id": "PLAN_C",
+  "status": "SAFE_TO_ACT",
+  "operational_policy": "BALANCED",
+  "robustness": {
+    "passed_scenarios": 3,
+    "tested_scenarios": 3,
+    "score": 1.0
+  },
+  "expected_improvement": {
+    "person_delay_percent": -16.4,
+    "bus_delay_percent": -12.1,
+    "max_queue_percent": -18.7
+  },
+  "intervention": {
+    "reroute_ratio": 0.08,
+    "signal_change_count": 2,
+    "transit_priority_count": 1
+  },
+  "pareto_frontier_plan_ids": ["PLAN_C", "PLAN_F"],
+  "reasons": [
+    "No downstream spillback detected",
+    "Transit performance remains within policy limits",
+    "Passed all tested uncertainty scenarios",
+    "Smallest intervention among robust Pareto-optimal plans"
+  ],
+  "rejected_plans": [
+    {
+      "plan_id": "PLAN_B",
+      "reason": "Alternate corridor exceeds safe capacity"
+    }
+  ]
+}

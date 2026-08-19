@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "simulation_id": "SIM_034",
+  "plan_id": "PLAN_C",
+  "future_type": "EXPECTED",
+  "metrics": {
+    "total_person_delay_sec": 1385,
+    "avg_travel_time_sec": 441,
+    "p95_travel_time_sec": 613,
+    "avg_bus_delay_sec": 61,
+    "max_queue_vehicles": 21,
+    "spillback_events": 0,
+    "network_throughput_vehicles": 814,
+    "recovery_time_sec": 286,
+    "route_guidance_ratio": 0.08,
+    "max_side_road_wait_sec": 67,
+    "max_link_utilization": 0.88
+  },
+  "constraints": {
+    "signal_safe": true,
+    "capacity_safe": true,
+    "max_wait_safe": true,
+    "transit_safe": true
+  },
+  "constraint_violations": [],
+  "valid": true
+}

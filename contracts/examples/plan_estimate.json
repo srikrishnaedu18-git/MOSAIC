@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "PLAN_C",
+  "feasible": true,
+  "feasibility_reasons": [],
+  "predicted": {
+    "person_delay_sec": 1420,
+    "avg_travel_time_sec": 455,
+    "avg_bus_delay_sec": 74,
+    "max_queue_vehicles": 24,
+    "spillback_risk": 0.08,
+    "max_link_utilization": 0.83
+  },
+  "intervention": {
+    "reroute_ratio": 0.08,
+    "signal_change_count": 2,
+    "transit_priority_count": 1
+  },
+  "surrogate_confidence": 0.88
+}

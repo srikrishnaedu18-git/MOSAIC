@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "PLAN_C",
+  "incident_id": "INC_001",
+  "intervention_level": 3,
+  "signal_actions": [
+    {
+      "junction_id": "J7",
+      "phase": "NS_GREEN",
+      "delta_green_sec": 8
+    },
+    {
+      "junction_id": "J8",
+      "phase": "NS_GREEN",
+      "delta_green_sec": 4
+    }
+  ],
+  "route_guidance": [
+    {
+      "from_edge": "E12",
+      "alternate_route_id": "ALT_ROUTE_02",
+      "target_diversion_ratio": 0.08
+    }
+  ],
+  "transit_priority": [
+    {
+      "route_id": "BUS_ROUTE_A",
+      "enabled": true
+    }
+  ]
+}

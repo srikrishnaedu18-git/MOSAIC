@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC_001",
+  "scenario_id": "RAILWAY_001",
+  "type": "RAILWAY_CLOSURE",
+  "severity": "HIGH",
+  "location": {
+    "edge_id": "E12",
+    "junction_id": "J7"
+  },
+  "start_time_sec": 180,
+  "parameters": {
+    "capacity_reduction_ratio": 1.0,
+    "expected_duration_sec": 180,
+    "duration_uncertainty_sec": 60,
+    "lanes_blocked": null,
+    "gate_closure_eta_sec": 70,
+    "gate_reopen_eta_sec": 250
+  },
+  "operational_policy": "BALANCED"
+}

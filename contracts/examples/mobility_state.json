@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "timestamp_sec": 120,
+  "scenario_id": "RAILWAY_001",
+  "network": {
+    "edges": [
+      {
+        "edge_id": "E12",
+        "speed_mps": 7.4,
+        "vehicle_count": 28,
+        "queue_length_vehicles": 11,
+        "capacity_vehicles_per_hour": 900,
+        "occupancy_ratio": 0.72,
+        "travel_time_sec": 84
+      }
+    ],
+    "junctions": [
+      {
+        "junction_id": "J7",
+        "pressure": 0.74,
+        "signal_phase": "NS_GREEN",
+        "phase_remaining_sec": 18,
+        "max_wait_sec": 62
+      }
+    ]
+  },
+  "transit": [
+    {
+      "vehicle_id": "BUS_01",
+      "route_id": "BUS_ROUTE_A",
+      "passenger_count_estimate": 42,
+      "delay_sec": 96
+    }
+  ],
+  "state_confidence": 0.94
+}
