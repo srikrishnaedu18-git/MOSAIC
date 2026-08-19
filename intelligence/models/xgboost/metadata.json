@@ -1,0 +1,28 @@
+{
+  "features": [
+    "vehicle_count",
+    "queue_vehicles",
+    "mean_occupancy",
+    "capacity_reduction",
+    "duration_sec",
+    "intervention_level",
+    "signal_changes",
+    "reroute_ratio",
+    "transit_priorities",
+    "seed",
+    "future_type"
+  ],
+  "future_encoding": {
+    "EXPECTED": 0,
+    "STRESS": 1,
+    "LOW_COMPLIANCE": 2
+  },
+  "records": 30,
+  "metrics": {
+    "total_person_delay_sec_mae": 524.9593098958334,
+    "avg_travel_time_sec_mae": 0.6914528086306978,
+    "avg_bus_delay_sec_mae": 1.5494096403843252,
+    "max_queue_vehicles_mae": 0.5007824897766113,
+    "max_link_utilization_mae": 7.446500013830182e-12
+  }
+}

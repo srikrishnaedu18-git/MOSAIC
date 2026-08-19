@@ -1,17 +1,24 @@
-# Simulation Module Handoff
+# MOSAIC Digital Twin / Role 1
 
-Person 1 owns SUMO/TraCI integration and scenario execution.
+Deterministic 12-junction SUMO network with crossing edge `E12`, two alternatives, three
+signals, cars and `BUS_ROUTE_A`. It executes canonical plans and returns frozen objects.
 
-```text
-INPUT:
-CandidatePlan
-Incident if required
-
-OUTPUT:
-MobilityState
-SimulationResult
+```powershell
+$env:PYTHONPATH=".\simulation\src;.;$env:SUMO_HOME\tools"
+python -m mosaic_sim.cli doctor
+python -m mosaic_sim.cli run-baseline
+python -m mosaic_sim.cli run-example
+pytest
 ```
 
-Begin with `contracts/examples/candidate_plan.json`. Import models from `contracts` and
-emit objects that validate there. Do not redefine structures, enums, IDs, or units in this
-module. Real SUMO must remain interchangeable with a mock at the contract boundary.
+Queue means speed below 0.1 m/s. Pressure is incoming queue / 20. Person delay uses one
+person/car and 35/bus. Spillback begins at occupancy 0.85. Recovery requires queue ≤2 for
+30 seconds after clearance. Confidence 0.99 describes deterministic state availability.
+
+Signals are capped at 20 seconds; routing is SHA-256 seeded; bus priority is bounded to
+eight seconds. Stress scales demand/duration; low compliance scales actual guidance. See
+`ROLE1_HANDOFF.md`, `CONTRACT_MAPPING.md`, and `PERFORMANCE.md`.
+
+Runtime diagnostics also expose arrived cars/buses, per-edge queue maxima, exact signal
+duration changes, route-guidance counts, transit-priority applications, discharge rate,
+and scenario lifecycle events. These are internal evidence and do not alter contracts.

@@ -1,0 +1,5 @@
+<nodes>
+  <node id="J1" x="0" y="200" type="priority"/><node id="J2" x="100" y="200" type="priority"/><node id="J3" x="200" y="200" type="priority"/><node id="J4" x="300" y="200" type="priority"/>
+  <node id="J5" x="0" y="100" type="priority"/><node id="J6" x="100" y="100" type="traffic_light"/><node id="J7" x="200" y="100" type="traffic_light"/><node id="J8" x="300" y="100" type="traffic_light"/>
+  <node id="J9" x="0" y="0" type="priority"/><node id="J10" x="100" y="0" type="priority"/><node id="J11" x="200" y="0" type="priority"/><node id="J12" x="300" y="0" type="priority"/>
+</nodes>

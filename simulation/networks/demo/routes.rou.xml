@@ -1,0 +1,10 @@
+<routes>
+  <vType id="car" accel="2.6" decel="4.5" length="5" minGap="2.5" maxSpeed="13.9" sigma="0" personNumber="1"/>
+  <vType id="bus" vClass="bus" accel="1.2" decel="3" length="12" minGap="3" maxSpeed="11.1" sigma="0" personNumber="35"/>
+  <route id="MAIN_ROUTE" edges="E4 E12 E6"/><route id="ALT_ROUTE_01" edges="E4 A1 E2 E15 E6"/><route id="ALT_ROUTE_02" edges="E4 E14 E8 A3 E6"/>
+  <route id="BUS_ROUTE_A" edges="E4 E12 E6"/>
+  <flow id="main" type="car" route="MAIN_ROUTE" begin="0" end="600" period="3" departSpeed="max"/>
+  <flow id="upper" type="car" route="ALT_ROUTE_01" begin="0" end="600" period="8"/>
+  <flow id="lower" type="car" route="ALT_ROUTE_02" begin="0" end="600" period="9"/>
+  <flow id="buses" type="bus" route="BUS_ROUTE_A" begin="20" end="600" period="120" line="BUS_ROUTE_A"/>
+</routes>
