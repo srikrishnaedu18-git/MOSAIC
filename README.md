@@ -52,6 +52,10 @@ Typed validation endpoints are available at
 `POST /api/v1/contracts/validate/candidate-plan`. Interactive OpenAPI documentation is at
 `/docs`.
 
+Role 3 integration endpoints are `POST /api/v1/incidents`, `/mobility-state`, `/analysis`,
+`/simulation-results`, and `/reset`; canonical events stream from `/ws`. See
+`docs/INTEGRATION.md`.
+
 ## Contract freeze warning
 
 **MOSAIC-CONTRACT-v1.0 is frozen.** `contracts/schemas.py` is the Python source of truth.

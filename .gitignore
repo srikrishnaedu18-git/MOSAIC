@@ -10,3 +10,4 @@ htmlcov/
 .vscode/
 node_modules/
 dist/
+*.tsbuildinfo

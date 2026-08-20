@@ -1,0 +1,2 @@
+import { Component, type ErrorInfo, type ReactNode } from "react";
+export class ErrorBoundary extends Component<{children:ReactNode},{failed:boolean}>{state={failed:false};static getDerivedStateFromError(){return{failed:true}}componentDidCatch(error:Error,info:ErrorInfo){console.error("MOSAIC panel failure",error,info)}render(){return this.state.failed?<main className="fatal"><h1>Control room display unavailable</h1><p>Reload the interface. The backend has not been affected.</p><button onClick={()=>location.reload()}>Reload control room</button></main>:this.props.children}}

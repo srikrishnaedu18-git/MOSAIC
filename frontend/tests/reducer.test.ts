@@ -1,0 +1,17 @@
+import { describe, expect, it } from "vitest";
+import { initialState, reducer } from "../src/state/reducer";
+import { sharedMocks } from "../src/data/mock/contracts";
+
+describe("scenario and decision state", () => {
+  it("runs railway and accident triggers and reset", () => {
+    const railway=reducer(initialState("mock"),{type:"TRIGGER",scenario:"RAILWAY"}); expect(railway.incident?.type).toBe("RAILWAY_CLOSURE");
+    const accident=reducer(railway,{type:"TRIGGER",scenario:"ACCIDENT"}); expect(accident.incident?.parameters.lanes_blocked).toBe(2);
+    expect(reducer(accident,{type:"RESET"}).scenario).toBe("NORMAL");
+  });
+  it.each(["SAFE_TO_ACT","REJECTED","NEEDS_REVIEW","INSUFFICIENT_CONFIDENCE"] as const)("accepts %s recommendation events", (status) => {
+    const recommendation={...sharedMocks.recommendation,status,recommended_plan_id:status==="SAFE_TO_ACT"?"PLAN_C":null};
+    const next=reducer(initialState("live"),{type:"EVENT",event:{event_type:"RECOMMENDATION",payload:recommendation}});
+    expect(next.recommendation?.status).toBe(status); expect(next.phase).toBe("RECOMMENDATION");
+  });
+  it("retains last state during reconnect", () => { const before=reducer(initialState("mock"),{type:"TRIGGER",scenario:"RAILWAY"});const after=reducer(before,{type:"CONNECTION",connection:"RECONNECTING"});expect(after.incident).toEqual(before.incident); });
+});

@@ -1,13 +1,16 @@
-# Frontend Module Handoff
+# MOSAIC Control Room
 
-Person 4 should build against:
+React + TypeScript + Vite + MapLibre operator interface for `MOSAIC-CONTRACT-v1.0`.
 
-```text
-contracts/types.ts
-contracts/examples/*.json
+```bash
+npm install
+cp .env.example .env
+npm run dev
+npm run doctor
 ```
 
-The examples provide coherent railway-scenario mocks for all six shared objects. Use the
-TypeScript types directly. Later replace fixture loading with backend HTTP/WebSocket data
-without changing UI domain types. Do not independently edit the mirror; coordinate any
-contract change through the integration lead.
+The app defaults to transparent mock replay mode. Set `VITE_MOSAIC_MODE=live` to use Role
+3 REST/WebSocket integration. Shared domain types are imported directly from
+`../contracts/types.ts`; do not redefine or independently modify them.
+
+See `ROLE4_HANDOFF.md` and `DEMO_RUNBOOK.md` for component and judge-demo details.
