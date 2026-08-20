@@ -4,7 +4,7 @@ import asyncio
 from dataclasses import dataclass, field
 
 from contracts import CandidatePlan, Incident, MobilityState, PlanEstimate, Recommendation, SimulationResult
-from backend.app.internal.models import ApprovalRecord, WorkflowState
+from backend.app.internal.models import AnalysisContext, ApprovalRecord, WorkflowState
 
 
 @dataclass
@@ -22,6 +22,7 @@ class SessionData:
     approval: ApprovalRecord | None = None
     error: str | None = None
     timings_sec: dict[str, float] = field(default_factory=dict)
+    analysis_context: AnalysisContext | None = None
 
 
 class StateStore:
@@ -46,6 +47,7 @@ class StateStore:
                 recommendation=data.recommendation, workflow_state=data.workflow_state,
                 scenario_id=data.scenario_id, run_id=data.run_id, approval=data.approval,
                 error=data.error, timings_sec=dict(data.timings_sec),
+                analysis_context=data.analysis_context,
             )
 
     async def mutate(self, **changes) -> SessionData:

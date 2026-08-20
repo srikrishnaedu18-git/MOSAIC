@@ -53,19 +53,19 @@ class MockSimulationAdapter:
 class LiveSimulationAdapter:
     mode = "LIVE"
     async def get_mobility_state(self, incident: Incident) -> MobilityState:
-        from mosaic_sim import get_mobility_state
+        from simulation.src.mosaic_sim import get_mobility_state
         result = await asyncio.to_thread(get_mobility_state, None, 120, incident.scenario_id, False)
         return MobilityState.model_validate(result)
 
     async def run_counterfactual_batch(self, incident: Incident, plans: list[CandidatePlan], seed: int) -> list[SimulationResult]:
-        from mosaic_sim import run_counterfactual_batch
+        from simulation.src.mosaic_sim import run_counterfactual_batch
         values = await asyncio.to_thread(run_counterfactual_batch, incident, plans, seed)
         return [SimulationResult.model_validate(value) for value in values]
 
     async def reset(self) -> None: await asyncio.sleep(0)  # Role 1 runs isolated processes per call.
     async def apply_plan(self, incident: Incident, plan: CandidatePlan) -> MobilityState | None:
         # Shadow application validates the evaluated plan by replaying EXPECTED in SUMO.
-        from mosaic_sim import run_counterfactual
+        from simulation.src.mosaic_sim import run_counterfactual
         await asyncio.to_thread(run_counterfactual, incident, plan, FutureType.EXPECTED)
         return await self.get_mobility_state(incident)
     def health(self) -> tuple[str, str | None]:

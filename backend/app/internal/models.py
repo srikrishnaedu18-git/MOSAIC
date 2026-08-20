@@ -53,6 +53,23 @@ class WorkflowEvent(InternalModel):
     incident_id: str | None = None
     plan_id: str | None = None
     elapsed_sec: float | None = None
+    finalist_plan_ids: list[str] = Field(default_factory=list)
+
+
+class ForecastPoint(InternalModel):
+    edge_id: str
+    horizon_sec: int
+    queue_length_vehicles: int
+    speed_mps: float
+    utilization: float
+    confidence: float
+
+
+class AnalysisContext(InternalModel):
+    forecasts: list[ForecastPoint] = Field(default_factory=list)
+    impact_edge_ids: list[str] = Field(default_factory=list)
+    impact_junction_ids: list[str] = Field(default_factory=list)
+    impact_severity: float = Field(ge=0, le=1)
 
 
 class ApprovalRequest(InternalModel):

@@ -8,7 +8,7 @@ from contracts import (
     PlanEstimate, Recommendation, SimulationResult, WebSocketEventType,
 )
 from backend.app.config import settings
-from backend.app.internal.models import ApprovalRecord, ApprovalRequest, ModuleHealth, RejectionRequest, WorkflowState
+from backend.app.internal.models import AnalysisContext, ApprovalRecord, ApprovalRequest, ModuleHealth, RejectionRequest, WorkflowState
 from backend.app.orchestration.engine import workflow_engine
 from backend.app.services.state_store import state_store
 from backend.app.websocket.hub import event_hub
@@ -46,6 +46,7 @@ class StateResponse(ApiModel):
     approval: ApprovalRecord | None
     error: str | None
     timings_sec: dict[str, float]
+    analysis_context: AnalysisContext | None
 
 
 def state_response(snapshot) -> StateResponse:

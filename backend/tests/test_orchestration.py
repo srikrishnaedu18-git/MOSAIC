@@ -63,7 +63,8 @@ def test_complete_mock_railway_flow_and_human_approval():
     assert before.recommendation.status.value == "SAFE_TO_ACT"
     assert before.workflow_state == WorkflowState.AWAITING_APPROVAL
     assert record.shadow_mode and after.workflow_state == WorkflowState.COMPLETED
-    assert set(before.timings_sec) == {"ai_pre_analysis", "simulation_batch", "ai_final_decision", "total_workflow"}
+    assert set(before.timings_sec) == {"mobility_state", "ai_pre_analysis", "simulation_batch", "ai_final_decision", "total_workflow"}
+    assert before.analysis_context and before.analysis_context.forecasts
 
 
 def test_complete_mock_accident_flow():
@@ -134,6 +135,7 @@ def test_live_role2_adapter_returns_canonical_outputs():
     output=asyncio.run(run())
     assert 6 <= len(output.candidates) <= 10 and 1 <= len(output.finalists) <= 3
     assert all(item.schema_version == "1.0" for item in output.candidates + output.estimates)
+    assert output.context.forecasts and output.context.impact_edge_ids
 
 
 def test_http_state_scenario_start_status_recommendation_and_reset():

@@ -1,9 +1,10 @@
 import type { WebSocketEvent } from "../../../contracts/types";
 import type { ConnectionState } from "../types/ui";
 import { isValidEvent } from "../data/adapters/domain";
-import { isWorkflowEvent } from "../data/adapters/domain";
+import { isAnalysisContextEvent, isWorkflowEvent } from "../data/adapters/domain";
+import type { AnalysisContextView } from "../types/ui";
 
-export type TransportEvent = WebSocketEvent | {event_type:"WORKFLOW_STATUS";payload:{run_id:string|null;state:string;message:string}};
+export type TransportEvent = WebSocketEvent | {event_type:"WORKFLOW_STATUS";payload:{run_id:string|null;state:string;message:string;finalist_plan_ids?:string[]}} | {event_type:"ANALYSIS_CONTEXT";payload:AnalysisContextView};
 
 export interface SocketHandlers { onEvent:(event:TransportEvent)=>void; onConnection:(state:ConnectionState)=>void; onMalformed?:(value:unknown)=>void }
 export class MosaicSocket {
@@ -14,7 +15,7 @@ export class MosaicSocket {
     try {
       this.socket=new WebSocket(this.url);
       this.socket.onopen=()=>{this.attempts=0;this.handlers.onConnection("CONNECTED")};
-      this.socket.onmessage=(message)=>{try{const value=JSON.parse(message.data);isWorkflowEvent(value)?this.handlers.onEvent(value):isValidEvent(value)?this.handlers.onEvent(value as unknown as WebSocketEvent):this.handlers.onMalformed?.(value)}catch{this.handlers.onMalformed?.(message.data)}};
+      this.socket.onmessage=(message)=>{try{const value=JSON.parse(message.data);isWorkflowEvent(value)||isAnalysisContextEvent(value)?this.handlers.onEvent(value):isValidEvent(value)?this.handlers.onEvent(value as unknown as WebSocketEvent):this.handlers.onMalformed?.(value)}catch{this.handlers.onMalformed?.(message.data)}};
       this.socket.onclose=()=>this.scheduleReconnect(); this.socket.onerror=()=>this.socket?.close();
     } catch { this.scheduleReconnect(); }
   }

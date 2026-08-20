@@ -9,3 +9,9 @@ export interface ForecastView { horizonMin: 0 | 5 | 10 | 15; junction: string; q
 export interface PropagationStep { location: string; etaMin: number; severity: string; note: string }
 export interface ImpactZoneView { affectedEdgeIds: string[]; geometry?: FeatureCollection<Polygon> }
 export interface NetworkGeometry { roads: FeatureCollection<LineString>; junctions: FeatureCollection<Point>; busRoute: FeatureCollection<LineString>; guidance: FeatureCollection<LineString> }
+export interface AnalysisContextView {
+  forecasts: Array<{edge_id:string;horizon_sec:number;queue_length_vehicles:number;speed_mps:number;utilization:number;confidence:number}>;
+  impact_edge_ids: string[];
+  impact_junction_ids: string[];
+  impact_severity: number;
+}

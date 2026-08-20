@@ -1,10 +1,9 @@
 # MOSAIC v4
 
-MOSAIC (Mobility Orchestration, Simulation & Adaptive Intervention Controller) is a
-hackathon prototype that predicts disruption propagation, tests candidate responses under
-uncertainty, and recommends the minimum robust intervention that is safe and policy
-compliant. The first milestone freezes integration contracts; it does not implement SUMO,
-AI, or the frontend.
+MOSAIC (Mobility Orchestration, Simulation & Adaptive Intervention Controller) predicts
+disruption propagation, tests candidate responses under uncertainty, and recommends the
+minimum robust intervention that is safe and policy compliant. This repository implements
+the frozen contracts, SUMO twin, AI pipeline, backend orchestration, and control room.
 
 ## Architecture and ownership
 
@@ -35,8 +34,8 @@ Python 3.11 is the project target.
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-pytest
+python -m pip install -r requirements.txt -r simulation/requirements.txt -r intelligence/requirements.txt
+cd frontend && npm install && cd ..
 ```
 
 Run the API from the repository root:
@@ -54,7 +53,8 @@ Typed validation endpoints are available at
 
 Role 3 integration uses `POST /api/v1/scenarios/incident`, `/analysis/start`, and
 `/control/approve|reject`, with state at `GET /api/v1/state` and canonical events at `/ws`.
-Run `GET /api/v1/health/doctor` before a demo. See `docs/INTEGRATION_RUNBOOK.md`.
+Run `GET /api/v1/health/doctor` before a demo. Start verification from the root-level
+`INTEGRATION_RUNBOOK.md` and `UNIFIED_SYSTEM_AUDIT.md` files.
 
 ## Contract freeze warning
 

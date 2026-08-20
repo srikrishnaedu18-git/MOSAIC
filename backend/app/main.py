@@ -34,6 +34,7 @@ def create_app() -> FastAPI:
         if snapshot.incident: await event_hub.send_to(websocket, WebSocketEventType.INCIDENT, snapshot.incident)
         for item in snapshot.candidates: await event_hub.send_to(websocket, WebSocketEventType.CANDIDATE_PLAN, item)
         for item in snapshot.estimates: await event_hub.send_to(websocket, WebSocketEventType.PLAN_ESTIMATE, item)
+        if snapshot.analysis_context: await event_hub.send_to(websocket, "ANALYSIS_CONTEXT", snapshot.analysis_context)
         for item in snapshot.simulation_results: await event_hub.send_to(websocket, WebSocketEventType.SIMULATION_RESULT, item)
         if snapshot.recommendation: await event_hub.send_to(websocket, WebSocketEventType.RECOMMENDATION, snapshot.recommendation)
         await event_hub.send_to(websocket, "WORKFLOW_STATUS", WorkflowEvent(

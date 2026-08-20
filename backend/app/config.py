@@ -15,7 +15,7 @@ class Settings:
     mode: str = field(default_factory=lambda: os.getenv("MOSAIC_MODE", "mock").lower())
     simulation_mode: str = field(default_factory=lambda: os.getenv("MOSAIC_SIMULATION_MODE", os.getenv("MOSAIC_MODE", "mock")).lower())
     intelligence_mode: str = field(default_factory=lambda: os.getenv("MOSAIC_INTELLIGENCE_MODE", os.getenv("MOSAIC_MODE", "mock")).lower())
-    simulation_timeout_sec: float = field(default_factory=lambda: float(os.getenv("MOSAIC_SIMULATION_TIMEOUT_SEC", "180")))
+    simulation_timeout_sec: float = field(default_factory=lambda: float(os.getenv("MOSAIC_SIMULATION_TIMEOUT_SEC", "300")))
     intelligence_timeout_sec: float = field(default_factory=lambda: float(os.getenv("MOSAIC_AI_TIMEOUT_SEC", "30")))
     mobility_broadcast_interval_sec: float = field(default_factory=lambda: float(os.getenv("MOSAIC_UI_UPDATE_INTERVAL_SEC", "0.5")))
     websocket_heartbeat_sec: float = field(default_factory=lambda: float(os.getenv("MOSAIC_WS_HEARTBEAT_SEC", "20")))

@@ -74,13 +74,16 @@ class WorkflowEngine:
             await self.store.mutate(mobility_state=mobility)
             await self.publisher.mobility(mobility, force=True)
 
+            mobility_latency = time.perf_counter() - phase
+            phase = time.perf_counter()
             analysis = await asyncio.wait_for(self.intelligence.generate_and_screen_plans(mobility, incident), self.config.intelligence_timeout_sec)
             self._ensure_current(run_id, generation)
             ai_latency = time.perf_counter() - phase
-            await self.store.mutate(candidates=analysis.candidates, estimates=analysis.estimates, finalists=analysis.finalists, timings_sec={"ai_pre_analysis": ai_latency})
+            await self.store.mutate(candidates=analysis.candidates, estimates=analysis.estimates, finalists=analysis.finalists, analysis_context=analysis.context, timings_sec={"mobility_state": mobility_latency, "ai_pre_analysis": ai_latency})
+            await self.hub.publish("ANALYSIS_CONTEXT", analysis.context)
             for plan in analysis.candidates: await self.publisher.candidate(plan)
             for estimate in analysis.estimates: await self.publisher.estimate(estimate)
-            await self._transition(WorkflowState.PLANS_READY, f"{len(analysis.candidates)} plans generated; {len(analysis.candidates)-len(analysis.finalists)} removed; {len(analysis.finalists)} sent to digital twin", run_id)
+            await self._transition(WorkflowState.PLANS_READY, f"{len(analysis.candidates)} plans generated; {len(analysis.candidates)-len(analysis.finalists)} removed; {len(analysis.finalists)} sent to digital twin", run_id, finalist_plan_ids=[plan.plan_id for plan in analysis.finalists])
 
             await self._transition(WorkflowState.SIMULATING, f"Running {len(analysis.finalists) * 3} counterfactuals", run_id)
             phase = time.perf_counter()
@@ -151,15 +154,15 @@ class WorkflowEngine:
         if self.store.generation != generation:
             raise asyncio.CancelledError
 
-    async def _transition(self, target: WorkflowState, message: str, run_id: str, plan_id: str | None = None) -> None:
+    async def _transition(self, target: WorkflowState, message: str, run_id: str, plan_id: str | None = None, finalist_plan_ids: list[str] | None = None) -> None:
         snapshot = await self.store.snapshot()
         ensure_transition(snapshot.workflow_state, target)
         await self.store.mutate(workflow_state=target)
-        await self._progress(target, message, run_id, plan_id)
+        await self._progress(target, message, run_id, plan_id, finalist_plan_ids)
 
-    async def _progress(self, state: WorkflowState, message: str, run_id: str | None = None, plan_id: str | None = None) -> None:
+    async def _progress(self, state: WorkflowState, message: str, run_id: str | None = None, plan_id: str | None = None, finalist_plan_ids: list[str] | None = None) -> None:
         snapshot = await self.store.snapshot()
-        event = WorkflowEvent(run_id=run_id or snapshot.run_id, state=state, message=message, incident_id=snapshot.incident.incident_id if snapshot.incident else None, plan_id=plan_id)
+        event = WorkflowEvent(run_id=run_id or snapshot.run_id, state=state, message=message, incident_id=snapshot.incident.incident_id if snapshot.incident else None, plan_id=plan_id, finalist_plan_ids=finalist_plan_ids or [])
         await self.hub.publish("WORKFLOW_STATUS", event)
         logger.info("workflow_event run_id=%s incident_id=%s plan_id=%s phase=%s message=%s", event.run_id, event.incident_id, plan_id, state.value, message)
 
