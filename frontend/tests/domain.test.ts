@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildForecast, disposition, isValidEvent, robustness } from "../src/data/adapters/domain";
+import { buildForecast, disposition, isValidEvent, isWorkflowEvent, robustness } from "../src/data/adapters/domain";
 import { demoEstimates, demoPlans, demoResults, sharedMocks } from "../src/data/mock/contracts";
 
 describe("contract adapters", () => {
@@ -18,4 +18,8 @@ describe("contract adapters", () => {
   });
   it("shows harmful Plan B as non-robust", () => { const b=robustness(demoResults.filter(r=>r.plan_id==="PLAN_B")); expect(b).toEqual({passed:1,tested:3}); });
   it("ignores malformed websocket messages", () => { expect(isValidEvent({event_type:"INCIDENT",payload:{}})).toBe(false); expect(isValidEvent({event_type:"INCIDENT",payload:sharedMocks.incident})).toBe(true); });
+  it("accepts typed backend workflow progress without treating it as a domain object", () => {
+    expect(isWorkflowEvent({event_type:"WORKFLOW_STATUS",payload:{run_id:"RUN_1",state:"ANALYZING",message:"Working"}})).toBe(true);
+    expect(isValidEvent({event_type:"WORKFLOW_STATUS",payload:{state:"ANALYZING"}})).toBe(false);
+  });
 });

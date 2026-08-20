@@ -1,0 +1,20 @@
+.approval-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.approval-actions button {
+  border: 1px solid var(--safe);
+  background: #123126;
+  border-radius: 3px;
+  padding: 6px 8px;
+  font-size: 8px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.approval-actions button + button {
+  border-color: var(--critical);
+  background: #30171b;
+}

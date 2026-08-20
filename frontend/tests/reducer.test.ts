@@ -14,4 +14,9 @@ describe("scenario and decision state", () => {
     expect(next.recommendation?.status).toBe(status); expect(next.phase).toBe("RECOMMENDATION");
   });
   it("retains last state during reconnect", () => { const before=reducer(initialState("mock"),{type:"TRIGGER",scenario:"RAILWAY"});const after=reducer(before,{type:"CONNECTION",connection:"RECONNECTING"});expect(after.incident).toEqual(before.incident); });
+  it("tracks backend run and workflow progress", () => {
+    const started=reducer(initialState("live"),{type:"RUN_STARTED",runId:"RUN_1"});
+    const progressed=reducer(started,{type:"EVENT",event:{event_type:"WORKFLOW_STATUS",payload:{run_id:"RUN_1",state:"SIMULATING",message:"3 sent to digital twin"}}});
+    expect(progressed.runId).toBe("RUN_1"); expect(progressed.workflowStatus).toBe("SIMULATING");
+  });
 });

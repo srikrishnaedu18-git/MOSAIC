@@ -52,9 +52,9 @@ Typed validation endpoints are available at
 `POST /api/v1/contracts/validate/candidate-plan`. Interactive OpenAPI documentation is at
 `/docs`.
 
-Role 3 integration endpoints are `POST /api/v1/incidents`, `/mobility-state`, `/analysis`,
-`/simulation-results`, and `/reset`; canonical events stream from `/ws`. See
-`docs/INTEGRATION.md`.
+Role 3 integration uses `POST /api/v1/scenarios/incident`, `/analysis/start`, and
+`/control/approve|reject`, with state at `GET /api/v1/state` and canonical events at `/ws`.
+Run `GET /api/v1/health/doctor` before a demo. See `docs/INTEGRATION_RUNBOOK.md`.
 
 ## Contract freeze warning
 

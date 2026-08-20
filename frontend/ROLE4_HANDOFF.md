@@ -11,9 +11,9 @@ Frontend & Product/Demo Engineer.
 
 ## Outputs
 
-Scenario controls send canonical `Incident` requests in live mode. Human approval remains
-a presentation action until Role 3 exposes an approval endpoint; the frontend never
-executes traffic control.
+Scenario controls send canonical `Incident` requests and start a guarded analysis in live
+mode. Approval/rejection references the backend `run_id` and evaluated recommendation;
+the frontend never sends an arbitrary plan or executes traffic control.
 
 ## Start
 
@@ -61,5 +61,5 @@ DATA`; the full narrative is a transparent deterministic scenario replay. See
 
 ## Integration readiness
 
-Role 4 is ready in mock mode. Final `READY FOR HACKATHON DEMO` status requires the Role 3
-scenario/WebSocket integration and final presentation-laptop visual QA.
+Role 4 is connected to Role 3 REST, WebSocket progress, scenario/reset, and approval APIs.
+Final presentation-laptop visual and native-SUMO acceptance QA remain.

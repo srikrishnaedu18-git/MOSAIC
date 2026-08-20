@@ -32,4 +32,9 @@ export const isValidEvent = (value: unknown): value is {event_type:WebSocketEven
   const event = value as Record<string,unknown>;
   return typeof event.event_type === "string" && !!event.payload && typeof event.payload === "object" && (event.payload as Record<string,unknown>).schema_version === "1.0";
 };
+export const isWorkflowEvent = (value: unknown): value is {event_type:"WORKFLOW_STATUS";payload:{run_id:string|null;state:string;message:string}} => {
+  if (!value || typeof value !== "object") return false;
+  const event=value as Record<string,unknown>; const payload=event.payload as Record<string,unknown>|undefined;
+  return event.event_type==="WORKFLOW_STATUS" && !!payload && typeof payload.state==="string" && typeof payload.message==="string";
+};
 export const expectedStatusCopy = (recommendation?: Recommendation) => recommendation?.status.replaceAll("_", " ") ?? "AWAITING DECISION";
